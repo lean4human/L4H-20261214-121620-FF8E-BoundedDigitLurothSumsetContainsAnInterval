@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-121620-FF8E-BoundedDigitLurothSumsetContainsAnInterval",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bb593749e26e295fd0972eecdcfe2c5801b2c6701fe5e4bc32e88be9dbfd01db",
+      "source": {
+        "revision": "6c4079a225af7b7a1db516f57d0173db78e2844e",
+        "path": "README.md",
+        "sha256": "77df6325d0b41c0f5bcd1c956330003ff686df16f6453a7454b5680c8c1b65d2",
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 6.1, printed and PDF p. 24, the first sentence of the paragraph beginning “This also provides an upper bound”.",
+        "prior_credit": "Gravgaard and Lee obtain gaps in the real sumset and an upper bound on possible interval lengths in Section 6.1. Theorem 2.1 rules out coverage modulo one. Section 2.2 gives Hausdorff dimension one for the sumset. The cited version leaves the existence of an interval of positive length open."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does $L_{\\le 3}+L_{\\le 3}$ contain an interval of positive length? Equivalently, do there exist $a,b\\in\\mathbb{R}$ with $a<b$ and $(a,b)\\subseteq L_{\\le 3}+L_{\\le 3}$?",
+          "title": "Intervals in the Lüroth Sumset with Digits Two and Three",
+          "value": "A proof or refutation decides whether adding the Lüroth set with digits two and three to itself yields a set with nonempty interior."
+        },
+        "zh": {
+          "statement": "和集 $L_{\\le 3}+L_{\\le 3}$ 是否含有一个正长度区间？等价地，是否存在 $a,b\\in\\mathbb{R}$，使得 $a<b$ 且 $(a,b)\\subseteq L_{\\le 3}+L_{\\le 3}$？",
+          "title": "数字限于二和三的吕罗特和集是否含有区间",
+          "value": "证明或否证该命题，就能判定由数字限于二和三的吕罗特展开值构成的二重实数和集是否具有非空内点。"
+        }
+      }
+    }
+  }
 }
