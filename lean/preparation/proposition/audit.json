@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首位对应 d 0，也受数字条件约束。两种常值序列和最终常值的无穷序列均允许。",
+      "clause": "digit-domain",
+      "conclusion": "两个记法容许同一组无穷数字序列。",
+      "definitions": "论文的第 n+1 位对应 d n，因而正整数索引的全部位置与 Lean 的全部自然数索引一一对应。",
+      "dependencies": "此处用自然数全函数、自然数相等及逻辑析取。",
+      "hypotheses": "二或三的析取约束适用于每一位。原文第 6 页取 k 等于三时恰得这两个数字。",
+      "nonvacuity": "函数 n ↦ 2 和 n ↦ 3 都满足逐位条件。",
+      "quantifiers": "对候选值 x 存在一条从自然数到自然数的全函数 d，并对每个 n 检查 d n 等于二或三。每个值各自取展开见证。",
+      "scope_and_credit": "README 第 13 行与 Target 第 7 行逐字锚定。数字域来自两位作者在第 1.2 节给出的 L_A 与 L≤k 定义。https://arxiv.org/pdf/2506.12513v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为零时有限乘积为一，首项为 1 除以首位。每个展开值为正且至多为一。",
+      "clause": "luroth-series",
+      "conclusion": "HasSum 指定与原公式一致的实数和。它对实数绝对收敛级数给出同一个部分和极限，故与通常的无穷级数记法相符。",
+      "definitions": "索引 n 对应原文第 n+1 项。Finset.range n 由零至 n−1，恰对应原文第 1 至第 n 位。把各位先转成实数后计算 d_j(d_j−1)，分母再乘当前位。",
+      "dependencies": "依赖 Finset.range、有限积、实数算术和 HasSum 的语义。几何级数比较保证在规定数字域内每条流都有和。",
+      "hypotheses": "当前位至少为二，每个前缀因子至少为二。因此从零计的第 n 项严格为正，且至多为 (1/2)^(n+1)。由几何级数比较得到绝对收敛。",
+      "nonvacuity": "全二序列的项为 (1/2)·(1/2)^n，和为一。全三序列的项为 (1/3)·(1/6)^n，和为 2/5。",
+      "quantifiers": "对同一条允许的序列，HasSum 断言所有自然数索引的实数项之和等于候选 x。",
+      "scope_and_credit": "README 第 14–17 行的公式及空积规则与 Target 第 8–9 行逐字锚定。公式见作者第 1.2 节第 4 页。https://arxiv.org/pdf/2506.12513v2#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零在集合之外，一由全二序列取得。全集的端点约定与论文的 (0,1] 展开域相容。",
+      "clause": "luroth-set",
+      "conclusion": "任取冻结定义的集合成员，见证给出题面规定的展开值。任取题面的展开值，原序列与它的收敛和给出冻结集合的成员见证。",
+      "definitions": "lurothAtMostThree 是允许序列在吕罗特求值下的实数像集。HasSum 的极限唯一性保证每条序列给出其确定的值。",
+      "dependencies": "依赖前两条审计的索引换算和级数收敛，以及实数极限的唯一性。",
+      "hypotheses": "成员证据的两个合取项使用同一个 d。实数域及正值上界由求和式和逐位约束共同确定。",
+      "nonvacuity": "2/5 和 1 是两个不同成员。",
+      "quantifiers": "对每个实数 x，成员条件是存在同一个 d 同时满足逐位数字约束及其级数和为 x。每一条允许序列的和都由该序列见证。",
+      "scope_and_credit": "README 第 17 行的集合定义与 Target 第 6–9 行逐字锚定。论文第 5–6 页将同一批值定义为 L≤3。https://arxiv.org/pdf/2506.12513v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常值展开的一与自身相加得到二。加数的成员身份对实数原值成立。",
+      "clause": "real-sumset",
+      "conclusion": "得到 README 的闵可夫斯基二重和集，且成员见证给出实数等式。",
+      "definitions": "Target 第 3 行开启 Pointwise 作用域。第 13 行的加法在两个 Set ℝ 上逐点取实数和，两项均为 lurothAtMostThree。",
+      "dependencies": "依赖 Pointwise 的集合加法、实数加法和 lurothAtMostThree 的成员定义。",
+      "hypotheses": "两个加数分别满足同一套逐位数字和级数条件。允许两加数相等。",
+      "nonvacuity": "取两条不同的常值序列可得 2/5+1=7/5，取两条全三序列可得 4/5。",
+      "quantifiers": "对候选和 z，集合加法的成员条件是存在实数 x 和 y，分别属于两个加数集合并且 x+y=z。每个成员的展开见证可独立取。",
+      "scope_and_credit": "README 第 17 行末句与 Target 第 13 行的和集表达式逐字锚定。论文第 1 页给出实数和集定义，第 24 页将其用于同一个受限吕罗特集的二重和。https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=24",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等端点或反序端点违反 a<b。开区间类型允许端点位于和集之外。",
+      "clause": "interval-existence",
+      "conclusion": "若原问所称的正长度区间包含于和集，取其中两个不同点作为端点，则它们之间的开区间包含于和集。反向由所见证的开区间本身具有正长度得到原问的肯定命题。目标的否定要求每一对严格有序端点之间都有一个和集外的实数。",
+      "definitions": "Set.Ioo a b 的成员条件是 a<t 且 t<b。子集关系将每个这样的 t 送入二重和集。",
+      "dependencies": "依赖实数序、区间性质、Set.Ioo 和集合包含的语义。定理 2.1 的缺口及第 24 页的长度上界容许和集在别处含有较短区间。",
+      "hypotheses": "端点严格有序且数字条件内置在两个加数集合中。量词要求区间内所有实点的精确表示。",
+      "nonvacuity": "a<b 时中点 (a+b)/2 满足两边严格不等式，子集要求因此包含实际的成员义务。",
+      "quantifiers": "先存在一对实端点 a、b，使 a<b。对每个 a<t<b 的实数 t，再存在两个允许的加数使和为 t。端点对整段固定，加数允许随 t 变化。",
+      "scope_and_credit": "README 第 5 行与 Target 第 12–13 行逐字锚定，肯定式目标准确对应第 24 页未编号的区间存在性问题。https://arxiv.org/pdf/2506.12513v2#page=24",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第 24 页的实数和集上界把和集覆盖在四个分离区间里，最长覆盖分量的长度为 9/20。包含于和集的任一区间都只能位于其中一个分量，长度上界容许较短区间。",
+      "clause": "source-attribution",
+      "conclusion": "出处定位为 Gravgaard 和 Lee 的 arXiv:2506.12513v2 第 6.1 节第 24 页段落首句。作者栏、README、Target 注释和登记文献一致指向这两位作者及同一问题。",
+      "definitions": "原句的 it 指前面写出的 L≤3+L≤3，其中 L≤3 由论文第 1.2 节定义。",
+      "dependencies": "来源判断依赖固定 PDF 第 1 页的署名和版本标记、第 6 页定理 2.1、第 9 页定理 2.9 的应用以及第 24 页带引句的上下文。",
+      "hypotheses": "原句紧承第二层近似给出的覆盖和长度估计。刊载为开放问题的时间依据是第 1 页 arXiv v2 的日期。",
+      "nonvacuity": "正文的 4/5 和 2 均由常值展开达到，且例如实数 21/20 落在覆盖缺口内。这个缺口与局部存在区间可以并存。",
+      "quantifiers": "来源原句问所指二重和集中是否存在区间。该存在性落实为冻结目标中的一对端点及对其间各点的包含约束。",
+      "scope_and_credit": "README 第 9 行与 Target 第 11 行逐字锚定。Maiken Gravgaard 和 Ying Wai Lee 共同署名所引版本。两位作者的既有结果包括模一非全覆盖、缺口、长度上界与维数一。开放状态以 2026 年 2 月 17 日所引版本为限。https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=9 https://arxiv.org/pdf/2506.12513v2#page=24",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c454fb2cbb022b2df5fe8a087aae5f72d15d06bdf8743f7dfdada938ac1b849f",
+  "repository": "lean4human/L4H-20261214-121620-FF8E-BoundedDigitLurothSumsetContainsAnInterval",
+  "reviewer_operation": "site-review-v-jeQEmZlF5ZC0eIyNjTuiVIQkwrcI-AZM60Os6q-zU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结登记为修订 1，提交 6c4079a225af7b7a1db516f57d0173db78e2844e。README 第 1、5、9、13–17 行的标题、题面、来源和定义与登记正文及业务请求逐字一致。业务双语题面和登记的对应英中文本一致。冻结 Target 的全部 UTF-8 字节含末尾换行，与实施件 Target、业务请求和登记正文解码后的 Lean 文本一致。Target 的 SHA-256 为 bb593749e26e295fd0972eecdcfe2c5801b2c6701fe5e4bc32e88be9dbfd01db，与冻结坐标一致。核对过实施清单，固定原文 PDF 的 SHA-256 为 108385e88928e8b80d2cad7250b86203e87bfd740decb7b167baf6efd9a922ca。每条证据在对应冻结文件内连续逐字命中。\n\n从固定 PDF 第 24 页重新提取原句，合并排版换行并转写数学符号后为 “This also provides an upper bound for the lengths of the potential intervals contained in $L_{\\le3}+L_{\\le3}$, but does not indicate whether it contains an interval or not.” 与实施件 original-quote.md 及 source.json 一致。引句紧接第二层区间覆盖估计，下一句指向图 7。该句就是 README 题问的来源。第 1 页 arXiv 版本标记为 2026 年 2 月 17 日，印刷作者栏依次为 Maiken Gravgaard 与 Ying Wai Lee。登记 authors、文献 origin.proposers 及双语出处均对应两位作者。open-as-of 的日期和 sourceYear 分别对应所引版本的日期和年份。https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=24\n\n第 1 页的和集定义、第 4 页的无穷级数、第 5–6 页的数字集定义共同补足原句的符号含义。定理 2.1 排除二重和集的模一全覆盖，并给出和集整体具有缺口的结论。第 24 页的有限层覆盖给出区间长度上界。第 9 页由定理 2.9 得到该和集的豪斯多夫维数为一，维数一允许内部为空。猜想 2.2 使用 L≤3 与 L≤4 的模一覆盖。猜想 2.8 使用正则连分数有界数字集的并集与其单位区间内补集的混合和，结论也是模一覆盖。猜想 2.12 对数字下界受限的二重和集提出区间存在性猜想。实际审阅了配套 Lean 源码第 369–388 行，其 result 通过排除零余类否证猜想 2.8 的 claim。所核材料支持把第 24 页这项区间问题作为单独的开放命题，开放日期以该版为限。https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=7 https://arxiv.org/pdf/2506.12513v2#page=9 https://arxiv.org/pdf/2506.12513v2#page=10 https://arxiv.org/pdf/2506.12513v2#page=24 https://github.com/the-omega-institute/trureturing/blob/4180091953eec0634b66744bd54bc841433bfea5/D5/S1/Depth/ContinuedFractions/GravgaardLeeZeroResidue.lean#L369-L388\n\n受理格式依据 Daugherty Conjecture 6.2 的 request.json、HTTP 200 回执、submitted 回读、审查披露中的 accepted 结果及本地发布 OpenAPI 的 ProblemReviewInput。证据正文采用其修订坐标、双语纯文本 reading、带精确锚点的 proposal.clauses 和逐项 audit.clauses。每条审计引用对应的 proposal.clauses.id。",
+  "source_digest": "77df6325d0b41c0f5bcd1c956330003ff686df16f6453a7454b5680c8c1b65d2",
+  "target_id": "proposition"
+}

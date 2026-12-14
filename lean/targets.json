@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bb593749e26e295fd0972eecdcfe2c5801b2c6701fe5e4bc32e88be9dbfd01db",
-      "source": {
-        "revision": "6c4079a225af7b7a1db516f57d0173db78e2844e",
-        "path": "README.md",
-        "sha256": "77df6325d0b41c0f5bcd1c956330003ff686df16f6453a7454b5680c8c1b65d2",
-        "authors": [
-          "Maiken Gravgaard",
-          "Ying Wai Lee"
-        ],
-        "locator": "Section 6.1, printed and PDF p. 24, the first sentence of the paragraph beginning “This also provides an upper bound”.",
-        "prior_credit": "Gravgaard and Lee obtain gaps in the real sumset and an upper bound on possible interval lengths in Section 6.1. Theorem 2.1 rules out coverage modulo one. Section 2.2 gives Hausdorff dimension one for the sumset. The cited version leaves the existence of an interval of positive length open."
-      },
       "reading": {
         "en": {
           "statement": "Does $L_{\\le 3}+L_{\\le 3}$ contain an interval of positive length? Equivalently, do there exist $a,b\\in\\mathbb{R}$ with $a<b$ and $(a,b)\\subseteq L_{\\le 3}+L_{\\le 3}$?",
@@ -36,7 +23,44 @@
           "title": "数字限于二和三的吕罗特和集是否含有区间",
           "value": "证明或否证该命题，就能判定由数字限于二和三的吕罗特展开值构成的二重实数和集是否具有非空内点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "首项的前缀为空，分母就是首位数字。全二和全三的无穷序列均允许。正长度由严格端点次序保证，开区间只要求包含内部点。任意含两个不同点的区间都含有这两点之间的开区间。",
+        "correspondence": {
+          "conclusion": "存在一个由两个严格有序实数端点确定的开区间，区间内每一个实数都是两个受限吕罗特值之和。这等价于二重和集有非空内部。",
+          "correspondence": "把论文第 n+1 位对应到 Lean 的 d n，Finset.range n 正好取之前的 n 位。HasSum 给出该级数的实数和。Pointwise 作用域中的集合加法给出两份同一集合的闵可夫斯基和。Set.Ioo 的包含关系对开区间内的每一点生效，每一点各自提供两个加数。",
+          "definitions": "论文第 1 页定义实数闵可夫斯基和，第 4 页定义正整数索引的吕罗特级数，第 5–6 页定义按数字限制的集合并规定 L≤3 对应数字二和三。冻结 README 第 13–17 行展开这些定义。https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6",
+          "hypotheses": "每个加数都由一条无穷数字序列见证，每条序列的每一位属于二和三。区间端点是任意实数中的一对严格有序见证。该闭合命题的数字限制、求和条件和端点条件均写在量词内部。",
+          "reviewer": "site-review-v-jeQEmZlF5ZC0eIyNjTuiVIQkwrcI-AZM60Os6q-zU",
+          "scope": "以登记修订 1 的 README、Target、审核坐标、业务原稿和 arXiv 固定版为准。开放状态限于 2026 年 2 月 17 日所引版本。对 Lean 的审查为静态语义比对，对证据正文的格式核对使用已受理样例和 ProblemReviewInput。",
+          "source_statement": "Maiken Gravgaard 和 Ying Wai Lee 的《Decomposition of real numbers into sums of Lüroth sets》arXiv:2506.12513v2。第 6.1 节印刷页和 PDF 页均为第 24 页，以 This also provides an upper bound 开头的段落首句明确留下二重吕罗特和集的区间存在性问题。冻结 README 第 5 行给出问句及等价量词式，第 9 行定位原文。https://arxiv.org/pdf/2506.12513v2#page=24"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用自然数有限前缀、实数 HasSum、Pointwise 集合加法与 Set.Ioo。静态等价性使用正项几何级数比较及实数区间性质。配套 Trureturing 声明的目标是论文猜想 2.8 的正则连分数模一覆盖，供核对配套材料的适用范围。",
+        "domains": "数字序列是从自然数到自然数的全函数，逐位仅取二和三。展开值、加数、和与区间端点均为实数。和集中两个加数的展开见证可独立选择。",
+        "evidence": {
+          "audit_sha256": "2e125b57666fa3af3f0e867c3c7d90692ca52cd3f2cdb3e6a5bad78f24f19df2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c454fb2cbb022b2df5fe8a087aae5f72d15d06bdf8743f7dfdada938ac1b849f"
+        },
+        "nonvacuity": "全三和全二的级数分别给出 2/5 和 1，因此 4/5、7/5 和 2 都属于二重和集。对任意严格有序的候选端点，其中点属于候选开区间。",
+        "preparer": "site-publication-6c4079a225af7b7a1db516f57d0173db78e2844e",
+        "reviewer": "site-review-v-jeQEmZlF5ZC0eIyNjTuiVIQkwrcI-AZM60Os6q-zU",
+        "source_sha256": "77df6325d0b41c0f5bcd1c956330003ff686df16f6453a7454b5680c8c1b65d2",
+        "target_digest": "bb593749e26e295fd0972eecdcfe2c5801b2c6701fe5e4bc32e88be9dbfd01db"
+      },
+      "source": {
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 6.1, printed and PDF p. 24, the first sentence of the paragraph beginning “This also provides an upper bound”.",
+        "path": "README.md",
+        "prior_credit": "Gravgaard and Lee obtain gaps in the real sumset and an upper bound on possible interval lengths in Section 6.1. Theorem 2.1 rules out coverage modulo one. Section 2.2 gives Hausdorff dimension one for the sumset. The cited version leaves the existence of an interval of positive length open.",
+        "revision": "6c4079a225af7b7a1db516f57d0173db78e2844e",
+        "sha256": "77df6325d0b41c0f5bcd1c956330003ff686df16f6453a7454b5680c8c1b65d2"
+      },
+      "state": "ready",
+      "target_digest": "bb593749e26e295fd0972eecdcfe2c5801b2c6701fe5e4bc32e88be9dbfd01db"
     }
   }
 }
